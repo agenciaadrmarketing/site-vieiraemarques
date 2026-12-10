@@ -10,7 +10,7 @@ import json, re, sys, html, os
 
 LIVE, OUT = sys.argv[1], sys.argv[2]
 A = "/previa-heroes/assets/cinematic-heroes/vm"
-VER = "20261210a"
+VER = "20261210c"
 
 PAGES = json.load(open(os.path.join(os.path.dirname(__file__), "heroes.config.json")))
 
