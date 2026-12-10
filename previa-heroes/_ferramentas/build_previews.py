@@ -34,10 +34,10 @@ def stage(c):
     if c.get("frame"):
         parts.append(f'<div class="cine__layer cine__frame"><span></span></div>')
     s = c["sculpture"]
-    parts.append(f'<div class="cine__layer cine__sculpt">{pic("sculptures", s["name"], s["widths"], "", "cine__sculpt-img", s.get("sizes","(max-width: 1023px) 60vw, 34vw"), eager=True)}</div>')
+    parts.append(f'<div class="cine__layer cine__sculpt">{pic("sculptures", s["name"], s["widths"], "", "cine__sculpt-img", s.get("sizes","(max-width: 1199px) 60vw, 34vw"), eager=True)}</div>')
     parts.append(f'<div class="cine__layer cine__type"><p class="cine__word">{html.escape(c["word"])}</p></div>')
     p = c["portrait"]
-    parts.append(f'<div class="cine__layer cine__portrait">{pic("portraits", p["name"], p["widths"], "", "cine__portrait-img", p.get("sizes","(max-width: 1023px) 80vw, 40vw"), eager=True, hi=True)}</div>')
+    parts.append(f'<div class="cine__layer cine__portrait">{pic("portraits", p["name"], p["widths"], "", "cine__portrait-img", p.get("sizes","(max-width: 1199px) 80vw, 40vw"), eager=True, hi=True)}</div>')
     parts += ['<div class="cine__layer cine__fg"></div>',
               '<div class="cine__layer cine__grain"></div>',
               '<div class="cine__layer cine__vignette"></div>',
@@ -76,7 +76,7 @@ def build(c):
     p = c["portrait"]
     pre = (f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" '
            f'imagesrcset="{", ".join(f"{A}/portraits/{p["name"]}-{w}.avif {w}w" for w in p["widths"])}" '
-           f'imagesizes="{p.get("sizes","(max-width: 1023px) 80vw, 40vw")}">\n'
+           f'imagesizes="{p.get("sizes","(max-width: 1199px) 80vw, 40vw")}">\n'
            f'<link rel="preload" as="image" type="image/avif" imagesrcset="{A}/architecture/{c["arch"]["name"]}-{c["arch"]["widths"][0]}.avif {c["arch"]["widths"][0]}w, {A}/architecture/{c["arch"]["name"]}-{c["arch"]["widths"][1]}.avif {c["arch"]["widths"][1]}w" imagesizes="100vw">\n'
            f'<link rel="preload" href="{A}/fonts/cormorant-garamond-500-normal-sub.woff2" as="font" type="font/woff2" crossorigin>\n'
            f'<link rel="stylesheet" href="{A}/cine-hero.css?v={VER}">\n'

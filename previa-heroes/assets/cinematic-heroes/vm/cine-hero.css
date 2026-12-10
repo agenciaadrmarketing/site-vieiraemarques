@@ -113,7 +113,7 @@
 .lp-hero--cine .lp-hero__secondary:hover{letter-spacing:.01em}
 
 /* ===================== Desktop ===================== */
-@media (min-width:1024px){
+@media (min-width:1200px){
   /* --- Proposta A: monumental central --- */
   .lp-hero--cine:is([data-comp="a"],[data-comp="f"]) .lp-hero__in{max-width:none;display:grid;
     grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:clamp(220px,30vw,440px);height:100%}
@@ -157,7 +157,7 @@
 
 /* ===================== Tablet e mobile: composição própria ===================== */
 /* palco da imagem no topo (com o breadcrumb por cima), conteúdo logo abaixo */
-@media (max-width:1023.98px){
+@media (max-width:1199.98px){
   .lp-hero--cine{min-height:0;padding-top:0;padding-bottom:56px;display:flex;flex-direction:column}
   .lp-hero--cine .cine__stage{position:relative;inset:auto;height:clamp(340px,96vw,520px);order:1;margin-bottom:-64px}
   .lp-hero--cine .lp-hero__container{order:2;min-height:0;position:static}
@@ -172,7 +172,7 @@
   .lp-hero--cine .cine__id--m a{align-self:center}
   .lp-hero--cine .lp-hero__title{font-size:clamp(28px,7.4vw,40px)}
 }
-@media (min-width:1024px){.lp-hero--cine .cine__id--m{display:none}}
+@media (min-width:1200px){.lp-hero--cine .cine__id--m{display:none}}
 
 /* sem JavaScript ou com movimento reduzido: tudo visível e estático */
 @media (prefers-reduced-motion:reduce){
@@ -185,7 +185,7 @@
 .lp-hero--cine .lp-hero__in > *{animation:none !important}
 
 /* ===================== Composições (desktop) ===================== */
-@media (min-width:1024px){
+@media (min-width:1200px){
   /* A — monumental central: título no alto, figura central, texto e CTA nas laterais */
   .lp-hero--cine[data-comp="a"]{--sx:66%;--sh:86%;--sflip:-1;--px:47%;--ph:74%;--wy:60%;--wsize:clamp(150px,21vw,330px);--cine-word-alpha:.11;--lx:52%;--ly:52%;--arch-o:.13}
   .lp-hero--cine[data-comp="a"] .cine__fg{background:
@@ -214,7 +214,7 @@
   background:radial-gradient(80% 60% at 50% 30%, rgb(var(--cine-stone) / .07) 0%, transparent 70%);
   -webkit-mask-image:linear-gradient(to top, transparent 0%, #000 30%);mask-image:linear-gradient(to top, transparent 0%, #000 30%)}
 .cine__frame span::after{content:"";position:absolute;inset:14px 14px 0;border:1px solid rgb(var(--cine-stone) / .07);border-bottom:0;border-radius:inherit}
-@media (min-width:1024px){
+@media (min-width:1200px){
   .lp-hero--cine[data-comp="f"]{--sx:76%;--sh:62%;--nw:11%;--nt:20%;--px:45%;--ph:64%;--wy:62%;--wsize:clamp(140px,19vw,300px);--cine-word-alpha:.13;--lx:62%;--ly:48%;--arch-o:.08}
   .lp-hero--cine[data-comp="f"] .cine__fg{background:
     radial-gradient(50% 30% at 50% 20%, rgba(11,11,11,.8) 0%, rgba(11,11,11,.4) 60%, transparent 100%),
@@ -251,7 +251,7 @@
 }
 
 /* posições próprias no tablet/mobile (escultura sempre visível ao lado do retrato) */
-@media (max-width:1023.98px){
+@media (max-width:1199.98px){
   .lp-hero--cine[data-page="criminal"]{--sx:17%;--sh:90%;--px:58%;--ph:84%;--wy:26%}
   .lp-hero--cine[data-page="familia"]{--sx:80%;--sh:66%;--nw:17%;--nt:24%;--px:40%;--ph:80%;--wy:26%}
   .lp-hero--cine[data-page="revisao"]{--px:38%;--ph:80%;--wy:22%}
@@ -259,7 +259,7 @@
   .lp-hero--cine[data-page="revisao"] .cine__sculpt img{filter:grayscale(1) brightness(.7);outline:1px solid rgb(var(--cine-stone) / .16);outline-offset:8px;-webkit-mask-image:none;mask-image:none}
   .lp-hero--cine .cine__arch{opacity:.12}
 }
-@media (min-width:600px) and (max-width:1023.98px){
+@media (min-width:600px) and (max-width:1199.98px){
   .lp-hero--cine[data-page="criminal"]{--sx:24%;--px:56%}
   .lp-hero--cine[data-page="familia"]{--sx:74%;--px:42%}
 }
