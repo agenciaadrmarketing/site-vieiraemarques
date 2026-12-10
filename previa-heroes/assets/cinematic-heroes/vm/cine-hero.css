@@ -263,3 +263,43 @@
   .lp-hero--cine[data-page="criminal"]{--sx:24%;--px:56%}
   .lp-hero--cine[data-page="familia"]{--sx:74%;--px:42%}
 }
+
+/* ===================== Revisão de organização (menos poluição visual) ===================== */
+/* fundo mais calmo */
+.lp-hero--cine .cine__grain{opacity:.045}
+.lp-hero--cine{--cine-word-alpha:.075}
+.lp-hero--cine[data-page="criminal"]{--arch-o:.08}
+/* identificação do(a) advogado(a): sempre no fluxo do texto, abaixo dos botões */
+.lp-hero--cine .cine__id{display:none !important}
+.lp-hero--cine .cine__id--m{display:flex !important;position:static;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 10px;
+  margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);max-width:34em;font-size:13px;color:#9a9a9a}
+.lp-hero--cine .cine__id--m::before{display:none}
+.lp-hero--cine .cine__id--m strong{font-size:13.5px}
+.lp-hero--cine .cine__id--m a{margin:0;align-self:center}
+/* textos: hierarquia e respiro */
+.lp-hero--cine .lp-hero__text{max-width:34em}
+.lp-hero--cine .lp-hero__note{gap:6px 20px;margin-top:22px;font-size:13px;color:#8f8f8f}
+.lp-hero--cine .lp-hero__cta{margin-top:30px}
+@media (max-width:1199.98px){
+  .lp-hero--cine .cine__id--m{justify-content:center;text-align:center;margin-inline:auto}
+  .lp-hero--cine .cine__id--m a{margin:0}
+}
+@media (min-width:1200px){
+  /* Criminal: coluna de texto única, alinhada e com respiro */
+  .lp-hero--cine[data-comp="b"] .lp-hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,580px);margin-top:clamp(16px,2.4vw,32px)}
+  .lp-hero--cine[data-comp="b"] .lp-hero__title{font-size:clamp(34px,3.3vw,48px)}
+  /* G — Família: texto à esquerda, retrato ao centro-direita, nicho com a escultura à direita */
+  .lp-hero--cine[data-comp="g"]{--sx:86%;--sh:58%;--nw:9%;--nt:24%;--px:60%;--ph:72%;--wx:62%;--wy:30%;--wsize:clamp(120px,15vw,240px);--lx:74%;--ly:46%}
+  .lp-hero--cine[data-comp="g"] .lp-hero__grid{grid-template-columns:minmax(0,540px) minmax(0,1fr);align-items:center}
+  .lp-hero--cine[data-comp="g"] .lp-hero__title{font-size:clamp(34px,3.3vw,48px)}
+  .lp-hero--cine[data-comp="g"] .cine__fg{background:
+    linear-gradient(90deg, #0B0B0B 0%, rgba(11,11,11,.94) 34%, rgba(11,11,11,.35) 50%, transparent 62%),
+    linear-gradient(to top, #0B0B0B 0%, rgba(11,11,11,0) 28%)}
+  .lp-hero--cine[data-comp="g"] .cine__fg::before{display:none}
+  .lp-hero--cine[data-comp="g"] .cine__light{background:
+    radial-gradient(30% 44% at 60% 50%, rgb(var(--cine-bronze) / .12) 0%, transparent 70%),
+    radial-gradient(18% 34% at 86% 48%, rgb(var(--cine-stone) / .09) 0%, transparent 70%)}
+  /* L — Revisão: sem textura de gravura; só a placa da escultura e o retrato */
+  .lp-hero--cine[data-comp="l"]{--px:58%;--ph:52%}
+  .lp-hero--cine[data-comp="l"] .lp-hero__title{font-size:clamp(34px,3.3vw,48px)}
+}

@@ -49,17 +49,10 @@
     "key": "familia",
     "live": "familia.html",
     "out": "areas/direito-de-familia/index.html",
-    "comp": "f",
+    "comp": "g",
     "word": "Família",
     "style": "",
     "frame": true,
-    "arch": {
-      "name": "portico-dorico-pb",
-      "widths": [
-        960,
-        1600
-      ]
-    },
     "sculpture": {
       "name": "maternite-dalou-pedra",
       "widths": [
@@ -99,13 +92,7 @@
     "comp": "l",
     "word": "Revisão",
     "style": "",
-    "arch": {
-      "name": "piranesi-paestum-negativo",
-      "widths": [
-        960,
-        1440
-      ]
-    },
+    "arch": null,
     "sculpture": {
       "name": "justica-frontao-roma-pb",
       "widths": [

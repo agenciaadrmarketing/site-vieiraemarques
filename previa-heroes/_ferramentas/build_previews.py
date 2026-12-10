@@ -47,7 +47,7 @@ def stage(c):
 def ident(c, extra_cls=""):
     i = c["lawyer"]
     return (f'<p class="cine__id{extra_cls}"><strong>{html.escape(i["name"])}</strong>'
-            f'<span>{html.escape(i["role"])}</span><span>{html.escape(i["areas"])}</span>'
+            f'<span>{html.escape(i["role"])}</span>'
             f'<a href="{i["profile"]}">Ver perfil</a></p>')
 
 def build(c):
@@ -77,7 +77,7 @@ def build(c):
     pre = (f'<link rel="preload" as="image" type="image/avif" fetchpriority="high" '
            f'imagesrcset="{", ".join(f"{A}/portraits/{p["name"]}-{w}.avif {w}w" for w in p["widths"])}" '
            f'imagesizes="{p.get("sizes","(max-width: 1199px) 80vw, 40vw")}">\n'
-           f'<link rel="preload" as="image" type="image/avif" imagesrcset="{A}/architecture/{c["arch"]["name"]}-{c["arch"]["widths"][0]}.avif {c["arch"]["widths"][0]}w, {A}/architecture/{c["arch"]["name"]}-{c["arch"]["widths"][1]}.avif {c["arch"]["widths"][1]}w" imagesizes="100vw">\n'
+           + (f'<link rel="preload" as="image" type="image/avif" imagesrcset="{A}/architecture/{c["arch"]["name"]}-{c["arch"]["widths"][0]}.avif {c["arch"]["widths"][0]}w, {A}/architecture/{c["arch"]["name"]}-{c["arch"]["widths"][1]}.avif {c["arch"]["widths"][1]}w" imagesizes="100vw">\n' if c.get("arch") else "") +
            f'<link rel="preload" href="{A}/fonts/cormorant-garamond-500-normal-sub.woff2" as="font" type="font/woff2" crossorigin>\n'
            f'<link rel="stylesheet" href="{A}/cine-hero.css?v={VER}">\n'
            '<script>(function(){try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&]hero=original/.test(location.search))'
