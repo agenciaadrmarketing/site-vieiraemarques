@@ -1,0 +1,142 @@
+[
+  {
+    "key": "criminal",
+    "live": "criminal.html",
+    "out": "areas/direito-criminal/index.html",
+    "comp": "b",
+    "word": "Justiça",
+    "style": "",
+    "arch": {
+      "name": "portico-dorico-pb",
+      "widths": [
+        960,
+        1600
+      ]
+    },
+    "sculpture": {
+      "name": "justica-bronze-recorte",
+      "widths": [
+        400,
+        606
+      ],
+      "sizes": "(max-width: 1023px) 52vw, 30vw"
+    },
+    "portrait": {
+      "name": "jislana-marques-recorte",
+      "widths": [
+        480,
+        806
+      ],
+      "sizes": "(max-width: 1023px) 86vw, 44vw"
+    },
+    "lawyer": {
+      "name": "Dra. Jislana Marques",
+      "role": "Sócia fundadora · OAB/SP 470.356",
+      "areas": "Direito Penal e Direito Previdenciário",
+      "profile": "/advogados/jislana-marques/"
+    },
+    "parallax": {
+      "bg": 3,
+      "light": 5,
+      "arch": 6,
+      "sculpt": 12,
+      "type": 4,
+      "portrait": 18,
+      "fg": 26
+    }
+  },
+  {
+    "key": "familia",
+    "live": "familia.html",
+    "out": "areas/direito-de-familia/index.html",
+    "comp": "f",
+    "word": "Família",
+    "style": "",
+    "frame": true,
+    "arch": {
+      "name": "portico-dorico-pb",
+      "widths": [
+        960,
+        1600
+      ]
+    },
+    "sculpture": {
+      "name": "maternite-dalou-pedra",
+      "widths": [
+        440,
+        720
+      ],
+      "sizes": "(max-width: 1023px) 44vw, 24vw"
+    },
+    "portrait": {
+      "name": "oscar-moreira-vieira-recorte",
+      "widths": [
+        480,
+        618
+      ],
+      "sizes": "(max-width: 1023px) 88vw, 42vw"
+    },
+    "lawyer": {
+      "name": "Dr. Oscar Moreira Vieira",
+      "role": "Sócio fundador · OAB/SP 442.118",
+      "areas": "Direito de Família e Sucessões",
+      "profile": "/advogados/oscar-moreira-vieira/"
+    },
+    "parallax": {
+      "bg": 2,
+      "light": 4,
+      "arch": 5,
+      "sculpt": 10,
+      "type": 3,
+      "portrait": 14,
+      "fg": 20
+    }
+  },
+  {
+    "key": "revisao",
+    "live": "revisao.html",
+    "out": "areas/direito-criminal/revisao-criminal/index.html",
+    "comp": "l",
+    "word": "Revisão",
+    "style": "",
+    "arch": {
+      "name": "piranesi-paestum-negativo",
+      "widths": [
+        960,
+        1440
+      ]
+    },
+    "sculpture": {
+      "name": "justica-frontao-roma-pb",
+      "widths": [
+        700,
+        1100
+      ],
+      "sizes": "(max-width: 1023px) 70vw, 34vw"
+    },
+    "portrait": {
+      "name": "gledie-camargo-recorte",
+      "widths": [
+        480,
+        564
+      ],
+      "sizes": "(max-width: 1023px) 80vw, 34vw"
+    },
+    "lawyer": {
+      "name": "Dra. Glediê Camargo",
+      "role": "Advogada · OAB/SP 453.152",
+      "areas": "Direito Penal, Processo Penal e Execução Penal",
+      "profile": "/advogados/gledie-camargo/"
+    },
+    "parallax": {
+      "bg": 2,
+      "light": 3,
+      "arch": 4,
+      "sculpt": 8,
+      "type": 2,
+      "portrait": 12,
+      "fg": 0
+    },
+    "simple": true
+  }
+]
