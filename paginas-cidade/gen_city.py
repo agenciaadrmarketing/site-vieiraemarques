@@ -68,6 +68,10 @@ def gen(area, C, cslug, K, index=False):
     c = re.sub(r'<strong>Atendimento presencial em Boituva</strong>[^<]*',
                '<strong>Atendimento 100% online</strong>do primeiro contato à assinatura dos documentos, sem precisar se deslocar.', c)
 
+    c = c.replace('Sede na cidade e nota 5,0 no Google.', 'Atendimento online e nota 5,0 no Google.')
+    c = c.replace('Sede na cidade, nota 5,0 no Google.', 'Atendimento online, nota 5,0 no Google.')
+    assert 'Sede na cidade' not in c
+
     # 3) Faixa do topo igual às páginas de cidade
     c = c.replace('Presencial em Boituva e Sorocaba · online em São Paulo e todo o Brasil', 'Atendimento em São Paulo e em todo o Brasil')
     c = c.replace('<span class="topbar__note-short">Boituva, Sorocaba e online</span>', '<span class="topbar__note-short">São Paulo e todo o Brasil</span>')
@@ -106,6 +110,8 @@ def gen(area, C, cslug, K, index=False):
 
 
 def audit(c, C):
+    head = c[:c.find('<body')]
+    assert not __import__('re').search(r'sede na cidade|presencia', head, __import__('re').I), 'cabeçalho com sede/presencial'
     m = c[c.find('<main'):c.find('</main>')]
     m = re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>', '', m)
     vis = re.sub(r'<[^>]+>', ' ', m)
