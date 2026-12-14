@@ -50,7 +50,10 @@ def gen(area, C, cslug, K, index=False):
     # frase da comarca no fim do texto de apresentação
     intro_end = re.search(r'(<div class="prose reg-int[^>]*>[\s\S]*?)(</div>)', c)
     assert intro_end
-    frase = '<p>' + a['comarca'].format(C=C, K=K) + '</p>'
+    txt = a['comarca'].format(C=C, K=K)
+    if K in ('', '-'):
+        txt = txt.replace(f'na Comarca de {K}', f'no fórum da comarca que atende {C}')
+    frase = '<p>' + txt + '</p>'
     c = c[:intro_end.end(1)] + frase + c[intro_end.end(1):]
     c = sub1(c, ', inclusive presencialmente no escritório.', ', por reunião online.')
     c = sub1(c, '<p class="lp-lead">Sede em Boituva/SP, com recepção e salas de reunião. <a class="text-link" href="/escritorio/">Conheça o escritório</a>. A equipe aparece nas fotos abaixo.</p>',
