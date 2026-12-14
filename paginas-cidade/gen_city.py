@@ -12,6 +12,12 @@ AREA = {
     'inventario': dict(src='inv-boituva.html', slug='advogado-inventario', nome='Inventário', wa='Invent%C3%A1rio',
                        comarca='Os inventários judiciais de moradores de {C} tramitam, em regra, na Comarca de {K}. '
                                'O inventário em cartório pode ser feito em qualquer tabelionato de notas, quando a lei permite essa via.'),
+    'familia': dict(src='fam-boituva.html', slug='advogado-familia', comarca=None),
+    'criminal': dict(src='crim-boituva.html', slug='advogado-criminal', comarca=None),
+    'imobiliario': dict(src='imob-boituva.html', slug='advogado-imobiliario', comarca=None),
+    'previdenciario': dict(src='prev-boituva.html', slug='advogado-previdenciario', comarca=None),
+    'bancario': dict(src='banc-boituva.html', slug='advogado-bancario', comarca=None),
+    'saude': dict(src='saude-boituva.html', slug='advogado-direito-medico-saude', comarca=None),
 }
 
 
@@ -50,11 +56,12 @@ def gen(area, C, cslug, K, index=False):
     # frase da comarca no fim do texto de apresentação
     intro_end = re.search(r'(<div class="prose reg-int[^>]*>[\s\S]*?)(</div>)', c)
     assert intro_end
-    txt = a['comarca'].format(C=C, K=K)
-    if K in ('', '-'):
-        txt = txt.replace(f'na Comarca de {K}', f'no fórum da comarca que atende {C}')
-    frase = '<p>' + txt + '</p>'
-    c = c[:intro_end.end(1)] + frase + c[intro_end.end(1):]
+    if a['comarca']:
+      txt = a['comarca'].format(C=C, K=K)
+      if K in ('', '-'):
+          txt = txt.replace(f'na Comarca de {K}', f'no fórum da comarca que atende {C}')
+      frase = '<p>' + txt + '</p>'
+      c = c[:intro_end.end(1)] + frase + c[intro_end.end(1):]
     c = sub1(c, ', inclusive presencialmente no escritório.', ', por reunião online.')
     c = sub1(c, '<p class="lp-lead">Sede em Boituva/SP, com recepção e salas de reunião. <a class="text-link" href="/escritorio/">Conheça o escritório</a>. A equipe aparece nas fotos abaixo.</p>',
              '<p class="lp-lead">A equipe que atende você pela internet. <a class="text-link" href="/escritorio/">Conheça o escritório</a>.</p>')
@@ -71,8 +78,7 @@ def gen(area, C, cslug, K, index=False):
     c = re.sub(r'<strong>Atendimento presencial em Boituva</strong>[^<]*',
                '<strong>Atendimento 100% online</strong>do primeiro contato à assinatura dos documentos, sem precisar se deslocar.', c)
 
-    c = c.replace('Sede na cidade e nota 5,0 no Google.', 'Atendimento online e nota 5,0 no Google.')
-    c = c.replace('Sede na cidade, nota 5,0 no Google.', 'Atendimento online, nota 5,0 no Google.')
+    c = c.replace('Sede na cidade', 'Atendimento online')
     assert 'Sede na cidade' not in c
 
     # 3) Faixa do topo igual às páginas de cidade
@@ -80,8 +86,7 @@ def gen(area, C, cslug, K, index=False):
     c = c.replace('<span class="topbar__note-short">Boituva, Sorocaba e online</span>', '<span class="topbar__note-short">São Paulo e todo o Brasil</span>')
 
     # 4) WhatsApp
-    c = c.replace(f"Vim%20pela%20p%C3%A1gina%20do%20site%20de%20{a['wa']}%20em%20Boituva",
-                  f"Vim%20pela%20p%C3%A1gina%20do%20site%20de%20{a['wa']}%20em%20{Cenc}")
+    c = re.sub(r'(Vim%20pela%20p%C3%A1gina%20do%20site%20de%20[^"&]*?)%20em%20Boituva', lambda m: m.group(1) + '%20em%20' + Cenc, c)
     c = c.replace('Vim%20pela%20p%C3%A1gina%20de%20Boituva%20no%20site', f'Vim%20pela%20p%C3%A1gina%20de%20{Cenc}%20no%20site')
 
     # 5) URLs, breadcrumb e dados do Google
